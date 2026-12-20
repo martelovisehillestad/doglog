@@ -28,33 +28,42 @@ export default function App() {
 }
 
   return (
-   <View style={styles.container}>
-    <Button title="Legg til økt" onPress={leggTilOkt}  disabled = {valgtHund === "" || valgtKategori === ""}/>
+  <View style={styles.container}>
+
+    <Text>Hund</Text>
+    {HUNDER.map((h) => (
+      <Button key={h.id} title={h.navn} onPress={() => setValgtHund(h.id)} />
+    ))}
+
+    <Text>Aktivitet</Text>
+    {KATEGORIER.map((k) => (
+      <Button key={k.id} title={k.navn} onPress={() => setValgtKategori(k.id)} />
+    ))}
+
+    <Text>Varighet</Text>
     <TextInput value={varighet} onChangeText={setVarighet} placeholder="Minutter" />
 
- 
-
-    {HUNDER.map((h) => (
-      <Button key={h.id} title={h.navn} onPress={() => setValgtHund(h.id)} />   ))}
-      <Text>{valgtHund}</Text>
-
-    {KATEGORIER.map((k) => (
-      <Button key={k.id} title={k.navn} onPress={() => setValgtKategori(k.id)} />   
-      ))}
+    <Button
+      title="Legg til økt"
+      onPress={leggTilOkt}
+      disabled={valgtHund === "" || valgtKategori === ""}
+    />
 
     {okter.map((okt) => {
       const hund = HUNDER.find((h) => h.id === okt.hundId);
       const kategori = KATEGORIER.find((k) => k.id === okt.kategoriId);
 
       return (
-      <View key={okt.id}>
-        <Text>{hund.navn}, {kategori.navn}, {okt.dato}, {okt.varighetMin} minutter</Text>
-      </View>
-    );
-  })}
-   </View>
-  );
+        <View key={okt.id}>
+          <Text>{hund.navn}, {kategori.navn}, {okt.dato}, {okt.varighetMin} minutter</Text>
+        </View>
+      );
+    })}
+
+  </View>
+);
 }
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,

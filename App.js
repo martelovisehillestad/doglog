@@ -10,14 +10,16 @@ export default function App() {
 
   const [okter, setOkter] = useState(OKTER);
   const [varighet, setVarighet] = useState("");
-  const [valgtHund, setValgtHund] = useState("alma");
+  const [valgtHund, setValgtHund] = useState("");
+  const [valgtKategori, setValgtKategori] = useState("");
+  
 
   function leggTilOkt(){
     const nyOkt = {
       id: Date.now(),
       hundId: valgtHund,
-      kategoriId: "tur",
-      dato: "2026-12-19",
+      kategoriId: valgtKategori,
+      dato: new Date().toISOString().slice(0, 10),
       varighetMin: Number(varighet),
   };
 
@@ -27,11 +29,19 @@ export default function App() {
 
   return (
    <View style={styles.container}>
-    <Button title="Legg til økt" onPress={leggTilOkt} />
+    <Button title="Legg til økt" onPress={leggTilOkt}  disabled = {valgtHund === "" || valgtKategori === ""}/>
     <TextInput value={varighet} onChangeText={setVarighet} placeholder="Minutter" />
+
+ 
+
     {HUNDER.map((h) => (
       <Button key={h.id} title={h.navn} onPress={() => setValgtHund(h.id)} />   ))}
       <Text>{valgtHund}</Text>
+
+    {KATEGORIER.map((k) => (
+      <Button key={k.id} title={k.navn} onPress={() => setValgtKategori(k.id)} />   
+      ))}
+
     {okter.map((okt) => {
       const hund = HUNDER.find((h) => h.id === okt.hundId);
       const kategori = KATEGORIER.find((k) => k.id === okt.kategoriId);
